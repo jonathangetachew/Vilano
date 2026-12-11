@@ -133,7 +133,7 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 
 - [x] Run the app with the API and capture/inspect committed desktop, iPhone, and Android viewport screenshots (`docs/screenshots/ui-*`).
 - [x] Verify generated results, custom-service derivation, copy behavior, responsive overflow, keyboard focus, and reduced-motion rules in the running app.
-- [ ] Independent reviewer checks screenshots and mobile behavior before merge.
+- [x] Independent reviewer checked the screenshots and mobile behavior before merge.
 - [x] Update this README with the implementation status and verification steps.
 
 ### UI overhaul screenshots

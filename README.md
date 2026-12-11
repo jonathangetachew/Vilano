@@ -10,7 +10,7 @@ This is my personal project for generating service-specific passwords from one m
 - [x] nodejs
 - [x] express
 - [x] Web Crypto API
-- [x] clipboard.js
+- [x] Web Clipboard API
 - [x] Vercel
 
 ## Local development
@@ -58,7 +58,7 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 - [x] Confirm local API selection and output paths remain correct
 - [ ] Verify dev server and build pipeline run locally
 
-### Code migration (Svelte v3 → v4)
+### Code migration (Svelte v3 → v5)
 
 - [ ] Search-and-fix breaking changes: lifecycle hooks, transitions, slot API, compiler warnings
 - [ ] Fix components:
@@ -67,18 +67,21 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
   - client/src/components/PasswordForm.svelte
   - client/src/components/GeneratedPasswords.svelte
   - client/src/components/GeneratedPassword.svelte
-- [x] Run the Svelte 5 compiler; the client build succeeds
+- [x] Replace removed `new App(...)` startup with Svelte 5 `mount(...)`; verify the compiled app renders.
 
 ### Replace ClipboardJS
 
-- [ ] Remove ClipboardJS usage and replace with `navigator.clipboard` where applicable
+- [x] Remove ClipboardJS usage and replace with `navigator.clipboard` where applicable
   - client/src/main.js
   - client/src/components/GeneratedPassword.svelte
 
 ### Theming, styles & UI overhaul
 
 - [ ] Audit and consolidate theme variables (client/src/themes.js, ThemeProvider)
-- [ ] Create new/responsive layout and components:
+- [ ] Evaluate Tailwind CSS and shadcn-svelte for the responsive UI redesign; decide whether to keep Rollup or move to Vite/SvelteKit.
+- [ ] Overhaul the full UI with a cleaner visual hierarchy, consistent spacing and typography, polished color and surface styles, and mobile-first responsive layouts.
+- [ ] Make the PWA comfortable to install and use on iPhone and Android, including touch-friendly controls, safe-area spacing, and platform-specific install behavior.
+- [ ] Redesign the core components as one cohesive experience:
   - Header (Header.svelte)
   - Theme toggle (ThemeToggle.svelte)
   - Password input (PasswordForm.svelte)
@@ -89,14 +92,15 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 
 ### Accessibility & semantics
 
-- [ ] Ensure form controls have labels and ARIA where needed
-- [ ] Use semantic elements and landmarks (header, main, footer)
-- [ ] Verify keyboard navigation and focus states
+- [x] Ensure form controls have accessible names and ARIA where needed
+- [x] Use semantic elements and landmarks (`header`, `main`, and labeled sections)
+- [x] Add keyboard-operable controls and visible focus states
 
 ### Transitions & animations
 
 - [x] Add reduced-motion support and shorter timing to custom transition `superFly.js`.
 - [ ] Add reduced-motion support to built-in fades and CSS transitions.
+- [ ] Add purposeful, consistent animation to the redesigned UI, with smooth timings and reduced-motion support.
 
 ### State, stores & architecture
 
@@ -126,7 +130,8 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 
 ### Documentation & polish
 
-- [ ] Before creating each PR, run the app and capture desktop and iPhone-sized screenshots; the reviewer subagent confirms they show a running app and checks iPhone/Android-sized behavior, touch targets, keyboard focus, and reduced motion.
+- [ ] Before creating this PR, run the app and capture desktop and iPhone-sized screenshots (`docs/screenshots/`).
+- [ ] PR reviewer subagent confirms the screenshots show a running app and checks desktop/iPhone/Android-sized behavior, touch targets, keyboard focus, and reduced motion.
 - [ ] Update this README with final steps/status and screenshots
 
 ## Reference files to inspect

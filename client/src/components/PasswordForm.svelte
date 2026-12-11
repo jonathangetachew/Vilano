@@ -1,13 +1,11 @@
 <script>
   import { createEventDispatcher } from 'svelte';
-  import { fade, fly } from 'svelte/transition';
-
   export let custom = false;
   export let password = '';
 
   let inputType = 'password';
   let showPassword = false;
-  let isShowPasswordIcon = false;
+  let passwordInput;
 
   const dispatch = createEventDispatcher();
 
@@ -19,16 +17,13 @@
   }
 
   function inputTypeAction(node) {
-    if (custom) inputType = 'text';
-    node.type = inputType;
+    node.type = custom ? 'text' : inputType;
   }
 
   function toggleInputType() {
     showPassword = !showPassword;
-    isShowPasswordIcon = !isShowPasswordIcon;
-    document.querySelector('#mainPasswordField').type = showPassword
-      ? 'text'
-      : 'password';
+    inputType = showPassword ? 'text' : 'password';
+    passwordInput.type = inputType;
   }
 </script>
 
@@ -36,32 +31,23 @@
   <form class="generate" on:submit|preventDefault={generatePassword}>
     <input
       use:inputTypeAction
-      id={custom ? '' : 'mainPasswordField'}
+      bind:this={passwordInput}
       placeholder={custom ? 'Enter Custom Service' : 'Enter Main Password'}
+      aria-label={custom ? 'Service name' : 'Main password'}
       bind:value={password}
       autocomplete="off"
       required
     />
     {#if !custom}
-      {#if !isShowPasswordIcon}
-        <img
-          src="assets/show.png"
-          class={showPassword ? 'hidden' : 'inputToggle'}
-          on:click={toggleInputType}
-          on:keypress={toggleInputType}
-          in:fade={{ duration: 200, delay: 100 }}
-          alt="Show Password"
-        />
-      {:else}
-        <img
-          src="assets/hide.png"
-          class={showPassword ? 'inputToggle' : 'hidden'}
-          on:click={toggleInputType}
-          on:keypress={toggleInputType}
-          in:fade={{ duration: 200, delay: 100 }}
-          alt="Hide Password"
-        />
-      {/if}
+      <button
+        class="inputToggle"
+        type="button"
+        aria-label={showPassword ? 'Hide password' : 'Show password'}
+        aria-pressed={showPassword}
+        on:click={toggleInputType}
+      >
+        <img src={showPassword ? 'assets/hide.png' : 'assets/show.png'} alt="" />
+      </button>
     {/if}
     <button type="submit">
       <span>Generate</span>
@@ -78,14 +64,23 @@
 
     .inputToggle {
       cursor: pointer;
-      width: 30px;
-      height: 30px;
+      width: 40px;
+      height: 40px;
       margin-bottom: -8px;
       margin-left: -50px;
-    }
+      padding: 5px;
+      border: 0;
+      background: transparent;
 
-    .hidden {
-      display: none;
+      &:focus-visible {
+        outline: 3px solid var(--theme-secondaryColor);
+        outline-offset: 2px;
+      }
+
+      img {
+        width: 30px;
+        height: 30px;
+      }
     }
 
     .generate {
@@ -107,13 +102,17 @@
         line-height: 1.5;
         color: var(--theme-secondaryColor);
         outline: none;
+        &:focus-visible {
+          outline: 2px solid var(--theme-primaryColor);
+          outline-offset: 4px;
+        }
         &::placeholder {
           color: hsla(var(--theme-secondaryColor), 0%, 100%, 0.5);
           overflow: visible;
         }
       }
 
-      button {
+      button[type='submit'] {
         all: unset;
         margin-top: 2.4em;
         background: transparent;
@@ -121,6 +120,10 @@
         padding: 1em 4em;
         border-radius: 50px;
         cursor: pointer;
+        &:focus-visible {
+          outline: 3px solid var(--theme-secondaryColor);
+          outline-offset: 4px;
+        }
         display: inline-block;
         font-weight: 600;
         position: relative;

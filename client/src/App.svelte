@@ -11,7 +11,9 @@
 
 <ThemeProvider>
   <Header {name} />
-  <Home {apiUrl} {passwords} {errorMessage} />
+  <main>
+    <Home {apiUrl} {passwords} {errorMessage} />
+  </main>
 </ThemeProvider>
 
 <style>

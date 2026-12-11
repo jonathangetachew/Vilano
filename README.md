@@ -78,8 +78,9 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 ### Theming, styles & UI overhaul
 
 - [ ] Audit and consolidate theme variables (client/src/themes.js, ThemeProvider)
-- [ ] Evaluate adopting Tailwind CSS for the responsive UI redesign.
-- [ ] Create new/responsive layout and components:
+- [ ] Evaluate Tailwind CSS and shadcn-svelte for the responsive UI redesign; decide whether to keep Rollup or move to Vite/SvelteKit.
+- [ ] Overhaul the full UI with a cleaner visual hierarchy, consistent spacing and typography, polished color and surface styles, and responsive layouts.
+- [ ] Redesign the core components as one cohesive experience:
   - Header (Header.svelte)
   - Theme toggle (ThemeToggle.svelte)
   - Password input (PasswordForm.svelte)
@@ -97,7 +98,7 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 ### Transitions & animations
 
 - [ ] Review and update custom transitions (superFly.js) and built-in transitions
-- [ ] Smooth and accessible animation timings
+- [ ] Add purposeful, consistent animation to the redesigned UI, with smooth timings and reduced-motion support.
 
 ### State, stores & architecture
 
@@ -127,6 +128,8 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 
 ### Documentation & polish
 
+- [ ] Before creating each PR, run the app and capture a screenshot of the running UI.
+- [ ] PR reviewer subagent confirms the screenshot shows the running app and checks the UI at desktop and mobile sizes, including keyboard focus and reduced-motion behavior.
 - [ ] Update this README with final steps/status and screenshots
 
 ## Reference files to inspect

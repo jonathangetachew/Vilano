@@ -10,7 +10,7 @@ This is my personal project for generating service-specific passwords from one m
 - [x] nodejs
 - [x] express
 - [x] Web Crypto API
-- [x] Web Clipboard API
+- [x] clipboard.js
 - [x] Vercel
 
 ## Local development
@@ -118,6 +118,7 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 - [ ] Run and fix ESLint warnings (client/.eslintrc.cjs)
 - [ ] Apply Prettier (client/.prettierrc.cjs)
 - [ ] Add/update unit or integration tests for critical components
+- [ ] Resolve Sass legacy JavaScript API deprecation warnings from the Vercel build.
 
 ### TypeScript migration
 

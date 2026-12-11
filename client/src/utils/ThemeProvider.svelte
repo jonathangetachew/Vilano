@@ -38,6 +38,7 @@
   // sets CSS vars for easy use in components
   // ex: var(--theme-background)
   const setRootColors = (theme) => {
+    document.documentElement.style.colorScheme = theme.name;
     for (let [prop, color] of Object.entries(theme.colors)) {
       let varString = `--theme-${prop}`;
       document.documentElement.style.setProperty(varString, color);

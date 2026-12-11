@@ -15,21 +15,23 @@ This is my personal project for generating service-specific passwords from one m
 
 ## Local development
 
-The client and API are separate pnpm projects. In two terminals, run:
+The client and API are separate npm projects. In two terminals, run:
 
 ```sh
 cd server
-pnpm install
-pnpm dev
+npm install
+npm run dev
 ```
 
 ```sh
 cd client
-pnpm install
-pnpm dev
+npm install
+npm run dev
 ```
 
 The API listens on `http://localhost:3000`. The client uses the local API automatically on `localhost` and `127.0.0.1`; its dev server uses Sirv's default port unless the environment assigns another one. The API allows the common local client ports 5000 and 8080.
+
+Both Vercel projects should use npm. If a project's Install Command is explicitly set in Vercel, set it to `npm install`; otherwise Vercel can detect npm from the committed `package-lock.json` files.
 
 The API does not need Firebase credentials for normal startup. If Firebase is enabled, provide its service account JSON as `FIREBASE_SERVICE_ACCOUNT_JSON`; use a local ignored `server/.env` file for development and the Vercel project's Environment Variables for deployment. Never add the service-account JSON file to the deployment bundle or Git.
 
@@ -47,7 +49,7 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 
 - [ ] Update `svelte` to latest stable (v4+) in `client/package.json`
 - [ ] Update Svelte-related plugins (rollup/webpack/vite) to versions compatible with Svelte v4
-- [x] Run package manager and commit updated pnpm lockfiles
+- [x] Use npm and commit updated npm lockfiles
 - [ ] Update build scripts in `client/package.json` if needed
 
 ### Rollup / Dev config

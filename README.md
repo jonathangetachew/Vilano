@@ -98,7 +98,8 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 
 ### Transitions & animations
 
-- [ ] Review and update custom transitions (superFly.js) and built-in transitions
+- [x] Add reduced-motion support and shorter timing to custom transition `superFly.js`.
+- [ ] Add reduced-motion support to built-in fades and CSS transitions.
 - [ ] Add purposeful, consistent animation to the redesigned UI, with smooth timings and reduced-motion support.
 
 ### State, stores & architecture
@@ -113,7 +114,7 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 
 ### PWA & assets
 
-- [ ] Update manifest and service worker to reflect new UI (client/public/manifest.json, client/public/service-worker.js)
+- [x] Update manifest and service worker to reflect current app behavior (client/public/manifest.json, client/public/service-worker.js)
 - [ ] Optimize static assets
 
 ### Linting, formatting & tests

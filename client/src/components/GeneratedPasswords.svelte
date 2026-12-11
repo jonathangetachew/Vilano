@@ -7,9 +7,15 @@
   export let passwords = [];
   export let customPassword;
   export let showCustomPasswordOutput;
+  const fadeDuration =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 0
+      : 220;
 </script>
 
 <section class="generated" aria-label="Generated passwords">
+  <div class="section-heading"><div><p class="eyebrow">YOUR PASSWORDS</p><h2>Ready when you are<span>.</span></h2></div><span class="count-label">Unique for every service</span></div>
   {#await passwords}
     <img
       src="assets/loading.svg"
@@ -17,7 +23,7 @@
       alt="Loading passwords..."
       role="status"
       aria-live="polite"
-      in:fade
+      in:fade={{ duration: fadeDuration }}
     />
   {:then pwds}
     <div class="generated-list" role="list" aria-label="Service passwords">
@@ -27,7 +33,8 @@
     </div>
     {#if pwds.length > 0}
       <div class="customGenerator">
-        <PasswordForm on:password custom={true} />
+          <div class="custom-heading"><div><p class="eyebrow">ADD ANOTHER</p><h2>Custom service</h2></div><p>Generate a password for any account.</p></div>
+          <PasswordForm on:password custom={true} />
         {#if showCustomPasswordOutput}
           {#await customPassword}
             <img
@@ -36,7 +43,7 @@
               alt="Loading password..."
               role="status"
               aria-live="polite"
-              in:fade
+              in:fade={{ duration: fadeDuration }}
             />
           {:then pwd}
             <div role="list" aria-label="Custom service password">
@@ -54,6 +61,11 @@
 </section>
 
 <style lang="scss">
+  .section-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:18px; text-align:left; }
+  .section-heading .eyebrow, .custom-heading .eyebrow { margin:0 0 6px; color:var(--muted); font-size:10px; font-weight:800; letter-spacing:.13em; }
+  .section-heading h2, .custom-heading h2 { margin:0; font-size:25px; letter-spacing:-.04em; }
+  .section-heading h2 span { color:var(--theme-primaryColor); }
+  .count-label { color:var(--muted); font-size:12px; }
   .generated {
     display: grid;
     width: 100%;
@@ -61,9 +73,9 @@
 
     .generated-list {
       display: grid;
-      grid-gap: 2em;
-      margin-bottom: 3em;
-      grid-template-columns: repeat(auto-fit, minmax(325px, 1fr));
+      grid-gap: 12px;
+      margin-bottom: 36px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     }
 
     .loader {
@@ -73,8 +85,17 @@
   }
 
   .customGenerator {
+    padding:24px;
     margin-bottom: 2em;
+    border:1px solid var(--line);
+    border-radius:20px;
+    background:var(--surface);
   }
+  .custom-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:16px; text-align:left; }
+  .custom-heading > p { margin:0; color:var(--muted); font-size:12px; }
+  .customGenerator :global(.generate) { flex-direction:row; align-items:center; max-width:none; }
+  .customGenerator :global(.field-label) { display:none; }
+  .customGenerator :global(.submit) { flex:0 0 auto; width:auto; margin:0; }
 
   @media (min-width: 640px) {
     .generated {
@@ -91,6 +112,12 @@
     .generated {
       margin-bottom: 2em;
     }
+    .count-label { display:none; }
+    .customGenerator { padding:18px 14px; }
+    .custom-heading { display:block; }
+    .custom-heading > p { margin-top:5px; }
+    .customGenerator :global(.generate) { flex-direction:column; align-items:stretch; }
+    .customGenerator :global(.submit) { width:100%; }
   }
 
   @media (max-width: 280px) {

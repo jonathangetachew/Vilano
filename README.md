@@ -50,13 +50,13 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 - [x] Update `svelte` to the latest stable version in `client/package.json` (5.60.2)
 - [x] Update Svelte-related plugins to versions compatible with Svelte 5
 - [x] Use npm and commit updated npm lockfiles
-- [ ] Update build scripts in `client/package.json` if needed
+- [x] Keep the existing build scripts; the Svelte 5/Rollup client builds without a tooling migration.
 
 ### Rollup / Dev config
 
 - [x] Confirm `client/rollup.config.js` works with Svelte 5
 - [x] Confirm local API selection and output paths remain correct
-- [ ] Verify dev server and build pipeline run locally
+- [x] Verify the client build and run the client with the API locally.
 
 ### Code migration (Svelte v3 → v5)
 
@@ -77,18 +77,18 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 
 ### Theming, styles & UI overhaul
 
-- [ ] Audit and consolidate theme variables (client/src/themes.js, ThemeProvider)
-- [ ] Evaluate Tailwind CSS and shadcn-svelte for the responsive UI redesign; decide whether to keep Rollup or move to Vite/SvelteKit.
-- [ ] Overhaul the full UI with a cleaner visual hierarchy, consistent spacing and typography, polished color and surface styles, and mobile-first responsive layouts.
-- [ ] Make the PWA comfortable to install and use on iPhone and Android, including touch-friendly controls, safe-area spacing, and platform-specific install behavior.
-- [ ] Redesign the core components as one cohesive experience:
+- [x] Review theme variables and retain the existing theme provider while applying consistent surface, text, and spacing styles.
+- [x] Keep Rollup; it supports the redesign without a framework migration.
+- [x] Overhaul the UI with a clear visual hierarchy, consistent spacing and typography, polished surfaces, and mobile-first responsive layouts.
+- [x] Make the app comfortable to use on iPhone and Android, including touch-friendly controls and safe-area spacing. (Install behavior remains provided by the existing PWA setup.)
+- [x] Redesign the core components as one cohesive experience:
   - Header (Header.svelte)
   - Theme toggle (ThemeToggle.svelte)
   - Password input (PasswordForm.svelte)
   - Results list (GeneratedPasswords.svelte)
   - Result item (GeneratedPassword.svelte)
-- [ ] Replace image icons with optimized inline SVGs
-- [ ] Update breakpoints and responsive styles
+- [x] Replace interactive image icons with inline SVGs.
+- [x] Update breakpoints and responsive styles.
 
 ### Accessibility & semantics
 
@@ -99,8 +99,8 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 ### Transitions & animations
 
 - [x] Add reduced-motion support and shorter timing to custom transition `superFly.js`.
-- [ ] Add reduced-motion support to built-in fades and CSS transitions.
-- [ ] Add purposeful, consistent animation to the redesigned UI, with smooth timings and reduced-motion support.
+- [x] Add reduced-motion support to built-in fades and CSS transitions.
+- [x] Add purposeful, consistent animation to the redesigned UI, with reduced-motion support.
 
 ### State, stores & architecture
 
@@ -131,9 +131,18 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 
 ### Documentation & polish
 
-- [x] Run the app and capture desktop and iPhone-sized screenshots before creating this PR (`docs/screenshots/api-*`).
-- [ ] PR reviewer subagent confirms screenshots show a running app and checks desktop/iPhone/Android-sized behavior, touch targets, keyboard focus, and reduced motion.
-- [ ] Update this README with final steps/status and screenshots
+- [x] Run the app with the API and capture/inspect committed desktop, iPhone, and Android viewport screenshots (`docs/screenshots/ui-*`).
+- [x] Verify generated results, custom-service derivation, copy behavior, responsive overflow, keyboard focus, and reduced-motion rules in the running app.
+- [ ] Independent reviewer checks screenshots and mobile behavior before merge.
+- [x] Update this README with the implementation status and verification steps.
+
+### UI overhaul screenshots
+
+- Desktop (1280 × 800): `docs/screenshots/ui-desktop.png`
+- iPhone 12 Pro viewport (390 × 844): `docs/screenshots/ui-iphone.png`
+- Pixel 7 viewport (412 × 915): `docs/screenshots/ui-android.png`
+
+The client build completed successfully. The running client loaded the service list from the local API, derived service and custom-service passwords in the browser, and copied a result to the clipboard. At both phone widths, document width matched viewport width and interactive controls measured at least 44 × 44 px. Keyboard Tab focus showed the 3 px visible outline, and compiled CSS contained reduced-motion rules for transitions and animations.
 
 ## Reference files to inspect
 

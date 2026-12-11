@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
 
   import superFly from '../superFly';
+  import { deriveMasterKey, generatePassword } from '../utils/passwords';
   import PasswordForm from '../components/PasswordForm.svelte';
   import GeneratedPasswords from '../components/GeneratedPasswords.svelte';
 
@@ -16,6 +17,7 @@
   let customPassword = {};
   let showCustomPasswordOutput = false;
   let passwordGenerationInitiated = false;
+  let passwordKey;
 
   onMount(async () => {
     const res = await fetch(apiUrl);
@@ -23,22 +25,17 @@
   });
 
   async function getCustomPassword() {
-    const res = await fetch(
-      `${apiUrl}/pass/custom?main=${mainPassword}&service=${customService}`
-    );
-
-    if (res.ok) {
-      return res.json();
-    } else {
-      throw new Error(errorMessage);
-    }
+    if (!passwordKey) throw new Error(errorMessage);
+    return [await generatePassword(passwordKey, customService)];
   }
 
   async function getPasswords() {
-    const res = await fetch(`${apiUrl}/pass?main=${mainPassword}`);
+    passwordKey = await deriveMasterKey(mainPassword);
+    const res = await fetch(`${apiUrl}/services`);
 
     if (res.ok) {
-      return res.json();
+      const services = await res.json();
+      return Promise.all(services.map((service) => generatePassword(passwordKey, service)));
     } else {
       throw new Error(errorMessage);
     }

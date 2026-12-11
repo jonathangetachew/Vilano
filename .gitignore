@@ -1,2 +1,4 @@
 /.idea
 /server/.idea
+.vercel
+.env*

@@ -10,24 +10,44 @@ This is my personal project for generating service-specific passwords from one m
 - [x] nodejs
 - [x] express
 - [x] Web Crypto API
-- [x] clipboard.js
+- [x] Web Clipboard API
 - [x] Vercel
+
+## Local development
+
+The client and API are separate pnpm projects. In two terminals, run:
+
+```sh
+cd server
+pnpm install
+pnpm dev
+```
+
+```sh
+cd client
+pnpm install
+pnpm dev
+```
+
+The API listens on `http://localhost:3000`. The client uses the local API automatically on `localhost` and `127.0.0.1`; its dev server uses Sirv's default port unless the environment assigns another one. The API allows the common local client ports 5000 and 8080.
+
+The API does not need Firebase credentials for normal startup. If Firebase is enabled, provide its service account JSON as `FIREBASE_SERVICE_ACCOUNT_JSON`; use a local ignored `server/.env` file for development and the Vercel project's Environment Variables for deployment. Never add the service-account JSON file to the deployment bundle or Git.
 
 ## Svelt Upgrade + UI Overhaul Checklist
 
 ### Audit & preparation
 
-- [ ] Inspect repository structure and lockfiles
+- [x] Inspect repository structure and lockfiles
   - client/package.json
   - client/rollup.config.js
   - server/\* (API compatibility)
-- [ ] Create a branch: `feature/svelte-upgrade-ui`
+- [x] Create a branch: `feature/svelte-upgrade-ui`
 
 ### Dependencies & build tooling
 
 - [ ] Update `svelte` to latest stable (v4+) in `client/package.json`
 - [ ] Update Svelte-related plugins (rollup/webpack/vite) to versions compatible with Svelte v4
-- [ ] Run package manager and commit updated lockfile (`npm install` / `pnpm install` / `yarn install`)
+- [x] Run package manager and commit updated pnpm lockfiles
 - [ ] Update build scripts in `client/package.json` if needed
 
 ### Rollup / Dev config
@@ -128,14 +148,14 @@ This is my personal project for generating service-specific passwords from one m
 
 Use this checklist to harden the server and avoid exposing secrets or sensitive data.
 
-- [ ] Move all secrets to environment variables.
+- [x] Move Firebase service-account credentials to an environment variable.
 - [ ] Use Helmet (security headers) and set a strict Content Security Policy in Express.
 - [ ] Implement rate limiting (express-rate-limit) and request body size limits.
-- [ ] Add `.env` to `.gitignore` and ensure no `.env` or secret files are tracked.
+- [x] Ignore local environment files and stop tracking the Firebase service-account file.
 - [ ] Use the deployment platform's secret manager (Vercel env vars) for production keys.
-- [ ] Replace hard-coded credentials in `server/` with process.env lookups.
+- [x] Replace the Firebase service-account file import with an environment variable lookup.
 - [ ] Add a startup check that fails fast if required env vars are missing.
-- [ ] Add `.gitignore` entries for logs, local configs, and other sensitive files.
+- [x] Add `.gitignore` entries for local environment files, Vercel links, and service-account files.
 - [ ] Scan repository for accidentally committed secrets and remove them from history (git filter-repo / BFG).
 - [ ] Add pre-commit secret scanning (git-secrets, truffleHog, or similar) and Husky hooks.
 - [ ] Validate and sanitize all incoming data (Joi, zod, express-validator) to prevent injection.

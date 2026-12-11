@@ -11,7 +11,7 @@
     aria-label="Toggle color theme"
     on:change={toggle}
   />
-  <label class="tgl-btn" data-tg-off="🌙" data-tg-on="☀️" for="themeToggle" />
+  <label class="tgl-btn" data-tg-off="🌙" data-tg-on="☀️" for="themeToggle"></label>
 </span>
 
 <style lang="scss">

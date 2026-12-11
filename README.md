@@ -1,13 +1,15 @@
 # Vilano
 
-This is my personal project for generating hashed passwords from one master password for the multiple services I use. Read the checklist below for the list of frameworkds and/or libraries I used.
+This is my personal project for generating service-specific passwords from one master password. Passwords are derived in the browser with the Web Crypto API. Read the checklist below for the frameworks and libraries used.
+
+> **Password derivation migration:** The browser now derives passwords with PBKDF2 and HMAC. This produces different passwords from the previous SHA-512 version, so update each service login before relying on the new output.
 
 ## Checklist
 
 - [x] Svelte
 - [x] nodejs
 - [x] express
-- [x] jshashes
+- [x] Web Crypto API
 - [x] clipboard.js
 - [x] Vercel
 
@@ -147,3 +149,10 @@ Use this checklist to harden the server and avoid exposing secrets or sensitive 
 - [ ] Limit filesystem exposure: do not serve repository root or `.git` and verify static file routes.
 - [ ] Review file permissions on server artifacts and restrict access to secrets/config files.
 - [ ] Add documentation on where secrets live and how to set up local development safely.
+
+### Security findings from the repository review
+
+- [x] Stop tracking `server/serviceAccountKey.json` and ignore local copies.
+- [x] Keep the master password on the client; derive service passwords locally with PBKDF2-HMAC-SHA-512 and service-specific HMAC output.
+- [x] Document that the new derivation produces different passwords from the previous version.
+- [ ] Confirm the Firebase service account credential has been rotated and remove it from any published Git history.

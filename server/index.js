@@ -3,7 +3,6 @@ require('custom-env').env(true);
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
-const { rateLimit } = require('express-rate-limit');
 
 const DEFAULT_ALLOWED_ORIGINS = [
   'http://localhost:5000',
@@ -11,8 +10,6 @@ const DEFAULT_ALLOWED_ORIGINS = [
   'https://vilano.vercel.app',
 ];
 const JSON_BODY_LIMIT = '10kb';
-const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
-const RATE_LIMIT_MAX = 100;
 
 function getPort(value = process.env.PORT) {
   if (value === undefined || value === '') return 3000;
@@ -75,14 +72,6 @@ app.use(
 );
 app.use(express.json({ limit: JSON_BODY_LIMIT }));
 
-const apiRateLimiter = rateLimit({
-  windowMs: RATE_LIMIT_WINDOW_MS,
-  limit: RATE_LIMIT_MAX,
-  standardHeaders: 'draft-8',
-  legacyHeaders: false,
-  message: { error: 'Too many requests. Please try again later.' },
-});
-
 app.get('/health', (req, res) => {
   res.json({ status: 'ok' });
 });
@@ -97,7 +86,7 @@ app.get('/', (req, res) => {
 });
 
 // The service list is public; password derivation stays in the browser.
-app.get('/services', apiRateLimiter, async (req, res, next) => {
+app.get('/services', async (req, res, next) => {
   try {
     res.json((await getServices()).sort());
   } catch (error) {
@@ -135,4 +124,8 @@ if (require.main === module) {
   });
 }
 
-module.exports = { app, getAllowedOrigins, getPort, getServices };
+// Vercel's Node runtime requires the exported default to be a server or handler.
+module.exports = app;
+module.exports.getAllowedOrigins = getAllowedOrigins;
+module.exports.getPort = getPort;
+module.exports.getServices = getServices;

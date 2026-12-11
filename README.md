@@ -159,7 +159,8 @@ Use this checklist to harden the server and avoid exposing secrets or sensitive 
 
 - [x] Move Firebase service-account credentials to an environment variable.
 - [x] Use Helmet security headers and an API Content Security Policy in Express.
-- [x] Implement rate limiting and request body size limits.
+- [ ] Configure shared rate limiting for serverless deployments (or Vercel platform-level rate limiting); per-instance memory limits do not reliably protect across function instances.
+- [x] Enforce a 10 KB JSON request body limit.
 - [x] Ignore local environment files and stop tracking the Firebase service-account file.
 - [ ] Use the deployment platform's secret manager (Vercel env vars) for production keys.
 - [x] Replace the Firebase service-account file import with an environment variable lookup.

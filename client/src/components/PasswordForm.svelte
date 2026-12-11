@@ -6,14 +6,10 @@
   let inputType = 'password';
   let showPassword = false;
   let passwordInput;
-
   const dispatch = createEventDispatcher();
 
   function generatePassword() {
-    dispatch('password', {
-      text: password,
-      custom,
-    });
+    dispatch('password', { text: password, custom });
   }
 
   function inputTypeAction(node) {
@@ -29,165 +25,44 @@
 
 <div class="generate-box">
   <form class="generate" on:submit|preventDefault={generatePassword}>
-    <input
-      use:inputTypeAction
-      bind:this={passwordInput}
-      placeholder={custom ? 'Enter Custom Service' : 'Enter Main Password'}
-      aria-label={custom ? 'Service name' : 'Main password'}
-      bind:value={password}
-      autocomplete="off"
-      required
-    />
-    {#if !custom}
-      <button
-        class="inputToggle"
-        type="button"
-        aria-label={showPassword ? 'Hide password' : 'Show password'}
-        aria-pressed={showPassword}
-        on:click={toggleInputType}
-      >
-        <img src={showPassword ? 'assets/hide.png' : 'assets/show.png'} alt="" />
-      </button>
-    {/if}
-    <button type="submit">
-      <span>Generate</span>
-    </button>
+    <label class="field-label" for={custom ? 'custom-service' : 'master-password'}>{custom ? 'Service name' : 'Master password'}</label>
+    <div class="input-wrap">
+      <input
+        id={custom ? 'custom-service' : 'master-password'}
+        use:inputTypeAction
+        bind:this={passwordInput}
+        placeholder={custom ? 'e.g. Acme Banking' : 'Enter your master password'}
+        aria-label={custom ? 'Service name' : 'Master password'}
+        bind:value={password}
+        autocomplete={custom ? 'off' : 'current-password'}
+        autocapitalize="none"
+        spellcheck="false"
+        required
+      />
+      {#if !custom}
+        <button class="inputToggle" type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} on:click={toggleInputType}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/>{#if showPassword}<path d="m4 4 16 16"/>{/if}</svg>
+        </button>
+      {/if}
+    </div>
+    <button class="submit" type="submit"><span>{custom ? 'Generate password' : 'Generate passwords'}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </form>
 </div>
 
-<style lang="scss">
-  .generate-box {
-    background: var(--theme-background);
-    padding: 2em 0;
-    text-align: center;
-    width: 100%;
-
-    .inputToggle {
-      cursor: pointer;
-      width: 40px;
-      height: 40px;
-      margin-bottom: -8px;
-      margin-left: -50px;
-      padding: 5px;
-      border: 0;
-      background: transparent;
-
-      &:focus-visible {
-        outline: 3px solid var(--theme-secondaryColor);
-        outline-offset: 2px;
-      }
-
-      img {
-        width: 30px;
-        height: 30px;
-      }
-    }
-
-    .generate {
-      width: 100%;
-      max-width: 600px;
-      margin: 0 auto;
-      align-items: center;
-
-      input {
-        width: 80%;
-        background: transparent;
-        border: 0;
-        border-bottom: 2px solid var(--theme-secondaryColor);
-        padding: 1em 0 0.8em;
-        text-align: center;
-        font-size: 18px;
-        font-family: inherit;
-        font-weight: 300;
-        line-height: 1.5;
-        color: var(--theme-secondaryColor);
-        outline: none;
-        &:focus-visible {
-          outline: 2px solid var(--theme-primaryColor);
-          outline-offset: 4px;
-        }
-        &::placeholder {
-          color: hsla(var(--theme-secondaryColor), 0%, 100%, 0.5);
-          overflow: visible;
-        }
-      }
-
-      button[type='submit'] {
-        all: unset;
-        margin-top: 2.4em;
-        background: transparent;
-        border: 2px solid var(--theme-primaryColor);
-        padding: 1em 4em;
-        border-radius: 50px;
-        cursor: pointer;
-        &:focus-visible {
-          outline: 3px solid var(--theme-secondaryColor);
-          outline-offset: 4px;
-        }
-        display: inline-block;
-        font-weight: 600;
-        position: relative;
-        transition: all 300ms ease;
-
-        span {
-          display: inline-block;
-          color: var(--theme-primaryColor);
-          transition: all 300ms ease;
-        }
-
-        &:before,
-        &:after {
-          content: '';
-          display: block;
-          position: absolute;
-          transition: all 300ms ease;
-          opacity: 0;
-        }
-
-        &:before {
-          height: 7px;
-          width: 7px;
-          color: var(--theme-primaryColor);
-          background: transparent;
-          border-right: 2px solid;
-          border-top: 2px solid;
-          right: 25px;
-          top: 20px;
-          transform: rotate(45deg);
-        }
-
-        &:after {
-          background: var(--theme-primaryColor);
-          height: 2px;
-          width: 50px;
-          left: 0;
-          top: 1.49em;
-        }
-
-        &:hover {
-          span {
-            transform: translateX(-10px);
-          }
-
-          &:before {
-            opacity: 1;
-          }
-
-          &:after {
-            width: 14px;
-            opacity: 1;
-            transform: translateX(160px);
-          }
-        }
-      }
-    }
-  }
-
-  @media (max-width: 280px) {
-    input {
-      &::placeholder {
-        font-size: 14px;
-      }
-    }
-  }
+<style>
+  .generate-box { width:100%; text-align:left; }
+  .generate { display:flex; flex-direction:column; gap:10px; width:100%; max-width:600px; margin:0 auto; }
+  .field-label { color:var(--theme-textColor); font-size:12px; font-weight:700; }
+  .input-wrap { position:relative; }
+  input { display:block; width:100%; min-width:0; height:54px; padding:0 54px 0 16px; border:1px solid var(--line); border-radius:13px; background:var(--theme-background); color:var(--theme-textColor); font-size:16px; font-weight:500; outline:none; transition:border-color .2s, box-shadow .2s; }
+  input::placeholder { color:var(--muted); font-weight:400; opacity:.8; }
+  input:focus-visible { border-color:var(--theme-primaryColor); box-shadow:0 0 0 4px color-mix(in srgb,var(--theme-primaryColor) 14%,transparent); outline:none; }
+  .inputToggle { position:absolute; top:5px; right:5px; display:grid; place-items:center; width:44px; height:44px; border:0; border-radius:10px; background:transparent; color:var(--muted); cursor:pointer; }
+  .inputToggle:hover { background:var(--theme-backgroundHover); color:var(--theme-textColor); }
+  .inputToggle svg { width:21px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .submit { display:flex; align-items:center; justify-content:center; gap:12px; width:100%; min-height:54px; margin-top:6px; padding:0 20px; border:0; border-radius:13px; background:var(--theme-primaryColor); color:white; font-weight:750; cursor:pointer; box-shadow:0 8px 20px color-mix(in srgb,var(--theme-primaryColor) 24%,transparent); transition:transform .18s, box-shadow .18s, filter .18s; }
+  .submit:hover { transform:translateY(-2px); box-shadow:0 12px 24px color-mix(in srgb,var(--theme-primaryColor) 30%,transparent); filter:saturate(1.08); }
+  .submit:active { transform:translateY(0) scale(.99); }
+  .submit svg { width:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s; }.submit:hover svg { transform:translateX(3px); }
+  @media (prefers-reduced-motion: reduce) { input,.submit,.submit svg { transition-duration:.01ms; } }
 </style>

@@ -123,6 +123,7 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 - [ ] Apply Prettier (client/.prettierrc.cjs)
 - [ ] Add/update unit or integration tests for critical components
 - [ ] Resolve Sass legacy JavaScript API deprecation warnings from the Vercel build.
+- [ ] Review npm audit findings and update vulnerable dependencies without unreviewed breaking upgrades.
 
 ### TypeScript migration
 
@@ -130,8 +131,8 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 
 ### Documentation & polish
 
-- [x] Run the app and capture desktop and iPhone-sized screenshots before creating this PR (`docs/screenshots/pwa-*`).
-- [ ] PR reviewer subagent confirms the screenshots show a running app and checks desktop/iPhone/Android-sized behavior, touch targets, keyboard focus, and reduced motion.
+- [x] Run the app and capture desktop and iPhone-sized screenshots before creating this PR (`docs/screenshots/api-*`).
+- [ ] PR reviewer subagent confirms screenshots show a running app and checks desktop/iPhone/Android-sized behavior, touch targets, keyboard focus, and reduced motion.
 - [ ] Update this README with final steps/status and screenshots
 
 ## Reference files to inspect
@@ -158,8 +159,9 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 Use this checklist to harden the server and avoid exposing secrets or sensitive data.
 
 - [x] Move Firebase service-account credentials to an environment variable.
-- [ ] Use Helmet (security headers) and set a strict Content Security Policy in Express.
-- [ ] Implement rate limiting (express-rate-limit) and request body size limits.
+- [x] Use Helmet security headers and an API Content Security Policy in Express.
+- [ ] Configure shared rate limiting for serverless deployments (or Vercel platform-level rate limiting); per-instance memory limits do not reliably protect across function instances.
+- [x] Enforce a 10 KB JSON request body limit.
 - [x] Ignore local environment files and stop tracking the Firebase service-account file.
 - [ ] Use the deployment platform's secret manager (Vercel env vars) for production keys.
 - [x] Replace the Firebase service-account file import with an environment variable lookup.
@@ -169,11 +171,11 @@ Use this checklist to harden the server and avoid exposing secrets or sensitive 
 - [ ] Add pre-commit secret scanning (git-secrets, truffleHog, or similar) and Husky hooks.
 - [ ] Validate and sanitize all incoming data (Joi, zod, express-validator) to prevent injection.
 - [ ] Enforce HTTPS in production and redirect HTTP → HTTPS.
-- [ ] Configure CORS to only allow expected origins.
-- [ ] Centralize error handling and avoid leaking stack traces in production responses.
+- [x] Configure CORS from an explicit allowlist, with environment overrides.
+- [x] Centralize API errors and avoid leaking stack traces in production responses.
 - [ ] Implement graceful shutdown and proper signal handling for the server.
 - [ ] Add structured logging and monitoring (e.g., Winston/ Pino + Sentry) and redact sensitive fields.
-- [ ] Add health and readiness endpoints for deployment checks.
+- [x] Add health and readiness endpoints for deployment checks.
 - [ ] Add CI checks: lint, tests, dependency scan, and secret-scan before merge.
 - [ ] Limit filesystem exposure: do not serve repository root or `.git` and verify static file routes.
 - [ ] Review file permissions on server artifacts and restrict access to secrets/config files.

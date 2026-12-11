@@ -1,3 +1,4 @@
+import { mount } from 'svelte';
 import App from './App.svelte';
 
 const isLocalhost = ['localhost', '127.0.0.1'].includes(
@@ -7,7 +8,7 @@ const apiUrl = isLocalhost
   ? 'http://localhost:3000'
   : 'https://vilano-api.vercel.app';
 
-const app = new App({
+const app = mount(App, {
   target: document.body,
   props: {
     name: 'Vilano',

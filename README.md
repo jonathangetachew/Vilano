@@ -58,7 +58,7 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 - [x] Confirm local API selection and output paths remain correct
 - [ ] Verify dev server and build pipeline run locally
 
-### Code migration (Svelte v3 → v4)
+### Code migration (Svelte v3 → v5)
 
 - [ ] Search-and-fix breaking changes: lifecycle hooks, transitions, slot API, compiler warnings
 - [ ] Fix components:
@@ -67,7 +67,7 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
   - client/src/components/PasswordForm.svelte
   - client/src/components/GeneratedPasswords.svelte
   - client/src/components/GeneratedPassword.svelte
-- [x] Run the Svelte 5 compiler; the client build succeeds
+- [x] Replace removed `new App(...)` startup with Svelte 5 `mount(...)`; verify the compiled app renders.
 
 ### Replace ClipboardJS
 
@@ -129,7 +129,7 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 
 ### Documentation & polish
 
-- [ ] Before creating each PR, run the app and capture a screenshot of the running UI.
+- [x] Run the app and capture desktop and iPhone-sized screenshots before creating this PR (`docs/screenshots/`).
 - [ ] PR reviewer subagent confirms the screenshot shows the running app and checks the UI at desktop and iPhone/Android-sized viewports, including touch targets, keyboard focus, and reduced-motion behavior.
 - [ ] Update this README with final steps/status and screenshots
 

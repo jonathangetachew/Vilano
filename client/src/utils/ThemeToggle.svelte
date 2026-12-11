@@ -8,14 +8,23 @@
     class="tgl tgl-skewed"
     id="themeToggle"
     type="checkbox"
-    on:click={toggle}
+    aria-label="Toggle color theme"
+    on:change={toggle}
   />
   <label class="tgl-btn" data-tg-off="🌙" data-tg-on="☀️" for="themeToggle" />
 </span>
 
 <style lang="scss">
   .tgl {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 
     &,
     &:after,
@@ -109,6 +118,11 @@
       &:active:after {
         left: 10%;
       }
+    }
+
+    &:focus-visible + .tgl-btn {
+      outline: 3px solid var(--theme-primaryColor);
+      outline-offset: 4px;
     }
   }
 </style>

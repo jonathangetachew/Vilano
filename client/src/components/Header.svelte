@@ -7,7 +7,7 @@
 <header class="header sticky sticky--top is-active">
   <div class="grid">
     <h1>{name}</h1>
-    <span>Generate your passwords</span>
+    <p class="tagline">Generate your passwords</p>
     <div class="theme">
       <ThemeToggle />
     </div>
@@ -56,7 +56,8 @@
       color: var(--theme-primaryColor);
     }
 
-    span {
+    .tagline {
+      display: inline-block;
       margin-top: -5px;
       padding-left: 5px;
       border-left: 2px solid var(--theme-secondaryColor);
@@ -76,7 +77,7 @@
 
   @media (max-width: 280px) {
     .grid {
-      span {
+      .tagline {
         font-size: xx-small;
       }
     }

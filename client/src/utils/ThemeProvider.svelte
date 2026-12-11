@@ -1,52 +1,90 @@
 <script>
-  import { setContext, onMount } from 'svelte';
+  import { onMount, setContext } from 'svelte';
   import { writable } from 'svelte/store';
   import presets from '../themes.js';
 
-  // expose props for customization and set default values
   export let themes = [...presets];
 
-  // set state of current theme's name
-  let _current = themes[0].name;
+  const preferenceKey = 'vilano-theme-mode';
+  const validModes = ['system', 'light', 'dark'];
+  const getTheme = (name) => themes.find((theme) => theme.name === name);
 
-  // utility to get current theme from name
-  const getCurrentTheme = (name) => themes.find((h) => h.name === name);
+  function readSavedMode() {
+    if (typeof window === 'undefined') return 'system';
 
-  // set up Theme store, holding current theme object
-  const Theme = writable(getCurrentTheme(_current));
+    try {
+      const savedMode = window.localStorage.getItem(preferenceKey);
+      return validModes.includes(savedMode) ? savedMode : 'system';
+    } catch (error) {
+      return 'system';
+    }
+  }
+
+  function resolveThemeName(mode) {
+    if (mode !== 'system') return mode;
+    const systemPrefersDark =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+    return systemPrefersDark ? 'dark' : 'light';
+  }
+
+  let currentMode = readSavedMode();
+  const Theme = writable(getTheme(resolveThemeName(currentMode)));
+  const Mode = writable(currentMode);
+
+  function setRootColors(theme) {
+    Theme.set(theme);
+    document.documentElement.style.colorScheme = theme.name;
+    for (const [prop, color] of Object.entries(theme.colors)) {
+      document.documentElement.style.setProperty(`--theme-${prop}`, color);
+    }
+    document.documentElement.style.setProperty('--theme-name', theme.name);
+  }
+
+  function applyMode(mode) {
+    currentMode = mode;
+    Mode.set(mode);
+    setRootColors(getTheme(resolveThemeName(mode)));
+  }
+
+  function setThemeMode(mode) {
+    if (!validModes.includes(mode)) return;
+
+    try {
+      window.localStorage.setItem(preferenceKey, mode);
+    } catch (error) {
+      // Keep the selection for this session when storage is unavailable.
+    }
+
+    applyMode(mode);
+  }
 
   setContext('theme', {
-    // providing Theme store through context makes store readonly
     theme: Theme,
-    toggle: () => {
-      // update internal state
-      let _currentIndex = themes.findIndex((h) => h.name === _current);
-      _current =
-        themes[_currentIndex === themes.length - 1 ? 0 : (_currentIndex += 1)]
-          .name;
-      // update Theme store
-      Theme.update((t) => ({ ...t, ...getCurrentTheme(_current) }));
-      setRootColors(getCurrentTheme(_current));
-    },
+    mode: Mode,
+    setMode: setThemeMode,
   });
 
   onMount(() => {
-    // set CSS vars on mount
-    setRootColors(getCurrentTheme(_current));
-  });
+    applyMode(currentMode);
 
-  // sets CSS vars for easy use in components
-  // ex: var(--theme-background)
-  const setRootColors = (theme) => {
-    document.documentElement.style.colorScheme = theme.name;
-    for (let [prop, color] of Object.entries(theme.colors)) {
-      let varString = `--theme-${prop}`;
-      document.documentElement.style.setProperty(varString, color);
+    const systemPreference = window.matchMedia?.('(prefers-color-scheme: dark)');
+    if (!systemPreference) return undefined;
+
+    const updateSystemTheme = () => {
+      if (currentMode === 'system') {
+        setRootColors(getTheme(resolveThemeName('system')));
+      }
+    };
+
+    if (systemPreference.addEventListener) {
+      systemPreference.addEventListener('change', updateSystemTheme);
+      return () => systemPreference.removeEventListener('change', updateSystemTheme);
     }
-    document.documentElement.style.setProperty('--theme-name', theme.name);
-  };
+
+    systemPreference.addListener(updateSystemTheme);
+    return () => systemPreference.removeListener(updateSystemTheme);
+  });
 </script>
 
-<slot>
-  <!-- content will go here -->
-</slot>
+<slot />

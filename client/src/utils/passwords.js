@@ -32,9 +32,10 @@ export async function generatePassword(key, service) {
   );
   const bytes = new Uint8Array(signature);
   const binary = Array.from(bytes, (byte) => String.fromCharCode(byte)).join('');
+  const base64url = btoa(binary).replace(/\+/g, '-').replace(/\//g, '_');
 
   return {
     service,
-    password: btoa(binary).slice(0, 20),
+    password: base64url.slice(0, 20),
   };
 }

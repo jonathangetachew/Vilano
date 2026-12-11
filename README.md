@@ -2,7 +2,7 @@
 
 This is my personal project for generating service-specific passwords from one master password. Passwords are derived in the browser with the Web Crypto API. Read the checklist below for the frameworks and libraries used.
 
-> **Password derivation migration:** The browser now derives passwords with PBKDF2 and HMAC. This produces different passwords from the previous SHA-512 version, so update each service login before relying on the new output.
+> **Password derivation migration:** The browser now derives passwords with PBKDF2 and HMAC. This produces different passwords from the previous SHA-512 version, so update each service login before relying on the new output. Generated passwords use the first 20 characters of Base64URL, which maps `+` to `-` and `/` to `_`. That mapping can change a generated password that previously contained `+` or `/`. Per-site character rules are not applied.
 
 ## Checklist
 
@@ -61,7 +61,7 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 ### Code migration (Svelte v3 → v5)
 
 - [ ] Search-and-fix breaking changes: lifecycle hooks, transitions, slot API, compiler warnings
-- [ ] Fix components:
+- [x] Update and verify the Svelte 5 components:
   - client/src/App.svelte
   - client/src/pages/Home.svelte
   - client/src/components/PasswordForm.svelte
@@ -89,6 +89,13 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
   - Result item (GeneratedPassword.svelte)
 - [x] Replace interactive image icons with inline SVGs.
 - [x] Update breakpoints and responsive styles.
+- [x] Default to the device's light/dark preference on first visit and persist a manual theme choice.
+
+### Password compatibility
+
+- [x] Use Base64URL output to avoid the standard Base64 `+` and `/` characters.
+- [ ] Support per-site password length and allowed-character rules while keeping derivation deterministic and versioned.
+- [ ] Evaluate Argon2id for browser-side master-key derivation; benchmark browser performance and version any change to generated passwords.
 
 ### Accessibility & semantics
 
@@ -110,7 +117,8 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 
 - [ ] Harden fetch calls (timeouts, error states) - TanStack query
 - [ ] Use environment variable replacement for API URLs in build config
-- [ ] Verify server API (server/index.js) works with upgraded client
+- [x] Verify local server API (server/index.js) works with upgraded client.
+- [ ] Fix and verify the Vercel API preview function, which returned `FUNCTION_INVOCATION_FAILED` for `/health` during review.
 
 ### PWA & assets
 
@@ -132,6 +140,8 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 ### Documentation & polish
 
 - [x] Run the app with the API and capture/inspect committed desktop, iPhone, and Android viewport screenshots (`docs/screenshots/ui-*`).
+- [x] Before opening a PR, run the app and capture desktop, iPhone, and Android screenshots that show the changed UI.
+- [ ] PR reviewer confirms the screenshots show the running app and checks the mobile layout before merge.
 - [x] Verify generated results, custom-service derivation, copy behavior, responsive overflow, keyboard focus, and reduced-motion rules in the running app.
 - [x] Independent reviewer checked the screenshots and mobile behavior before merge.
 - [x] Update this README with the implementation status and verification steps.
@@ -143,6 +153,14 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 - Pixel 7 viewport (412 × 915): `docs/screenshots/ui-android.png`
 
 The client build completed successfully. The running client loaded the service list from the local API, derived service and custom-service passwords in the browser, and copied a result to the clipboard. At both phone widths, document width matched viewport width and interactive controls measured at least 44 × 44 px. Keyboard Tab focus showed the 3 px visible outline, and compiled CSS contained reduced-motion rules for transitions and animations.
+
+### Theme preference screenshots
+
+- Desktop: `docs/screenshots/theme-desktop.png`
+- iPhone: `docs/screenshots/theme-iphone.png`
+- Android: `docs/screenshots/theme-android.png`
+
+The theme selector defaults to the system preference. Light and dark choices persist across reloads.
 
 ## Reference files to inspect
 
@@ -188,7 +206,7 @@ Use this checklist to harden the server and avoid exposing secrets or sensitive 
 - [ ] Add CI checks: lint, tests, dependency scan, and secret-scan before merge.
 - [ ] Limit filesystem exposure: do not serve repository root or `.git` and verify static file routes.
 - [ ] Review file permissions on server artifacts and restrict access to secrets/config files.
-- [ ] Add documentation on where secrets live and how to set up local development safely.
+- [x] Document where secrets live and how to set up local development safely.
 
 ### Security findings from the repository review
 

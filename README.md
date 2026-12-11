@@ -127,6 +127,8 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 
 ### Documentation & polish
 
+- [x] Run the app and capture desktop and iPhone-sized screenshots before creating this PR (`docs/screenshots/api-*`).
+- [ ] PR reviewer subagent confirms screenshots show a running app and checks desktop/iPhone/Android-sized behavior, touch targets, keyboard focus, and reduced motion.
 - [ ] Update this README with final steps/status and screenshots
 
 ## Reference files to inspect

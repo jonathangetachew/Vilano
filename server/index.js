@@ -32,9 +32,7 @@ function getAllowedOrigins(value = process.env.CORS_ORIGINS) {
 async function getServices() {
   return [
     'Apple',
-    'PayPal',
     'LinkenIn',
-    'Yahoo',
     'Amazon',
     'Instagram',
     'Snapchat',
@@ -42,6 +40,9 @@ async function getServices() {
     'Facebook',
     'Microsoft',
     'Google',
+    'TikTok',
+    'Twitch',
+    'Discord',
   ];
 }
 

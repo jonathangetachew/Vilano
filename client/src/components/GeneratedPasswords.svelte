@@ -9,16 +9,18 @@
   export let showCustomPasswordOutput;
 </script>
 
-<div class="generated">
+<section class="generated" aria-label="Generated passwords">
   {#await passwords}
     <img
       src="assets/loading.svg"
       class="loader"
       alt="Loading passwords..."
+      role="status"
+      aria-live="polite"
       in:fade
     />
   {:then pwds}
-    <div class="generated-list">
+    <div class="generated-list" role="list" aria-label="Service passwords">
       {#each pwds as pwd, i}
         <GeneratedPassword {pwd} colorIndex={i} />
       {/each}
@@ -32,20 +34,24 @@
               src="assets/loading.svg"
               class="loader"
               alt="Loading password..."
+              role="status"
+              aria-live="polite"
               in:fade
             />
           {:then pwd}
-            <GeneratedPassword pwd={pwd[0]} />
+            <div role="list" aria-label="Custom service password">
+              <GeneratedPassword pwd={pwd[0]} />
+            </div>
           {:catch error}
-            <p>{error.message}</p>
+            <p role="alert">{error.message}</p>
           {/await}
         {/if}
       </div>
     {/if}
   {:catch error}
-    <p>{error.message}</p>
+    <p role="alert">{error.message}</p>
   {/await}
-</div>
+</section>
 
 <style lang="scss">
   .generated {

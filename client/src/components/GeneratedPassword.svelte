@@ -2,6 +2,20 @@
   export let pwd;
   export let colorIndex = 1;
 
+  let copyMessage = '';
+
+  async function copyPassword() {
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) {
+        throw new Error('Clipboard access is unavailable.');
+      }
+      await navigator.clipboard.writeText(pwd.password);
+      copyMessage = 'Password copied';
+    } catch (error) {
+      copyMessage = 'Unable to copy password';
+    }
+  }
+
   const colors = [
     'cyan',
     'red',
@@ -18,17 +32,20 @@
   ];
 </script>
 
-<div class={'box ' + colors[colorIndex]}>
+<article class={'box ' + colors[colorIndex]} role="listitem">
   <h2>{pwd.service}</h2>
-  <p id="pwd{pwd.service}">{pwd.password}</p>
-  <span
+  <p><output>{pwd.password}</output></p>
+  <button
     class="clipboard"
-    data-clipboard-target="#pwd{pwd.service}"
-    title="Copy to clipbaord"
+    type="button"
+    aria-label={'Copy password for ' + pwd.service}
+    title="Copy password"
+    on:click={copyPassword}
   >
-    <img src="assets/copy.svg" alt="Copy to" />
-  </span>
-</div>
+    <img src="assets/copy.svg" alt="" />
+  </button>
+  <span class="copy-status" role="status" aria-live="polite">{copyMessage}</span>
+</article>
 
 <style lang="scss">
   .box {
@@ -59,6 +76,13 @@
     font-weight: 300;
     border: 1px solid hsl(229, 6%, 80%);
     border-radius: 5px;
+    background: transparent;
+    color: inherit;
+
+    &:focus-visible {
+      outline: 3px solid var(--theme-primaryColor);
+      outline-offset: 3px;
+    }
 
     &:hover {
       background-color: var(--theme-backgroundHover);
@@ -69,6 +93,12 @@
       max-width: 18px;
       margin-bottom: -2px;
     }
+  }
+
+  .copy-status {
+    display: block;
+    min-height: 1.25em;
+    font-size: 0.8em;
   }
 
   .cyan {

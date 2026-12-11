@@ -35,7 +35,7 @@ Both Vercel projects should use npm. If a project's Install Command is explicitl
 
 The API does not need Firebase credentials for normal startup. If Firebase is enabled, provide its service account JSON as `FIREBASE_SERVICE_ACCOUNT_JSON`; use a local ignored `server/.env` file for development and the Vercel project's Environment Variables for deployment. Never add the service-account JSON file to the deployment bundle or Git.
 
-## Svelt Upgrade + UI Overhaul Checklist
+## Svelte Upgrade + UI Overhaul Checklist
 
 ### Audit & preparation
 
@@ -47,15 +47,15 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 
 ### Dependencies & build tooling
 
-- [ ] Update `svelte` to latest stable (v4+) in `client/package.json`
-- [ ] Update Svelte-related plugins (rollup/webpack/vite) to versions compatible with Svelte v4
+- [x] Update `svelte` to the latest stable version in `client/package.json` (5.60.2)
+- [x] Update Svelte-related plugins to versions compatible with Svelte 5
 - [x] Use npm and commit updated npm lockfiles
 - [ ] Update build scripts in `client/package.json` if needed
 
 ### Rollup / Dev config
 
-- [ ] Update `client/rollup.config.js` for Svelte v4 plugin API
-- [ ] Ensure environment replacement and output paths remain correct
+- [x] Confirm `client/rollup.config.js` works with Svelte 5
+- [x] Confirm local API selection and output paths remain correct
 - [ ] Verify dev server and build pipeline run locally
 
 ### Code migration (Svelte v3 → v4)
@@ -67,7 +67,7 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
   - client/src/components/PasswordForm.svelte
   - client/src/components/GeneratedPasswords.svelte
   - client/src/components/GeneratedPassword.svelte
-- [ ] Run the compiler, fix remaining errors
+- [x] Run the Svelte 5 compiler; the client build succeeds
 
 ### Replace ClipboardJS
 
@@ -79,7 +79,8 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 
 - [ ] Audit and consolidate theme variables (client/src/themes.js, ThemeProvider)
 - [ ] Evaluate Tailwind CSS and shadcn-svelte for the responsive UI redesign; decide whether to keep Rollup or move to Vite/SvelteKit.
-- [ ] Overhaul the full UI with a cleaner visual hierarchy, consistent spacing and typography, polished color and surface styles, and responsive layouts.
+- [ ] Overhaul the full UI with a cleaner visual hierarchy, consistent spacing and typography, polished color and surface styles, and mobile-first responsive layouts.
+- [ ] Make the PWA comfortable to install and use on iPhone and Android, including touch-friendly controls, safe-area spacing, and platform-specific install behavior.
 - [ ] Redesign the core components as one cohesive experience:
   - Header (Header.svelte)
   - Theme toggle (ThemeToggle.svelte)
@@ -129,7 +130,7 @@ The API does not need Firebase credentials for normal startup. If Firebase is en
 ### Documentation & polish
 
 - [ ] Before creating each PR, run the app and capture a screenshot of the running UI.
-- [ ] PR reviewer subagent confirms the screenshot shows the running app and checks the UI at desktop and mobile sizes, including keyboard focus and reduced-motion behavior.
+- [ ] PR reviewer subagent confirms the screenshot shows the running app and checks the UI at desktop and iPhone/Android-sized viewports, including touch targets, keyboard focus, and reduced-motion behavior.
 - [ ] Update this README with final steps/status and screenshots
 
 ## Reference files to inspect

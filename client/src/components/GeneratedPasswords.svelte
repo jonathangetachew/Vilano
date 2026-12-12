@@ -46,7 +46,7 @@
               in:fade={{ duration: fadeDuration }}
             />
           {:then pwd}
-            <div role="list" aria-label="Custom service password">
+            <div class="custom-password-output" role="list" aria-label="Custom service password">
               <GeneratedPassword pwd={pwd[0]} />
             </div>
           {:catch error}
@@ -91,6 +91,7 @@
     border-radius:20px;
     background:var(--surface);
   }
+  .custom-password-output { margin-top: 1em; }
   .custom-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:16px; text-align:left; }
   .custom-heading > p { margin:0; color:var(--muted); font-size:12px; }
   .customGenerator :global(.generate) { flex-direction:row; align-items:center; max-width:none; }
